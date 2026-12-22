@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Ashen Reliquary's icon: a gilded reliquary with an ember burning in its window and ash rising, on the dark
+       panel the AVA apps share. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after
+       changing it. AppIcon-small.svg is the same picture with fewer, heavier shapes, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1c18"/>
+      <stop offset="1" stop-color="#0e0b0c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a6526"/>
+      <stop offset="0.45" stop-color="#f0c860"/>
+      <stop offset="1" stop-color="#7a5620"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d77a"/>
+      <stop offset="1" stop-color="#b08636"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.72" r="0.6">
+      <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1a0d0a" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff5a1f"/>
+      <stop offset="0.6" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ffe9a0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#c9a24a" stroke-opacity="0.6" stroke-width="5"/>
+
+  <!-- ash and embers rising -->
+  <circle cx="58" cy="84" r="6" fill="#ff8a3d"/>
+  <circle cx="78" cy="52" r="4" fill="#a39a94"/>
+  <circle cx="190" cy="66" r="5" fill="#ffb347"/>
+  <circle cx="206" cy="98" r="4" fill="#a39a94"/>
+
+  <!-- the reliquary: a little gilded chapel -->
+  <rect x="122" y="34" width="12" height="34" rx="3" fill="#f0c860"/>
+  <rect x="112" y="42" width="32" height="11" rx="3" fill="#f0c860"/>
+  <path d="M46 130 L128 66 L210 130 Z" fill="url(#roof)" stroke="#5a3e14" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="62" y="128" width="132" height="70" fill="url(#gold)"/>
+  <rect x="48" y="196" width="160" height="22" rx="6" fill="#b08636" stroke="#5a3e14" stroke-width="5"/>
+  <!-- the window, with the ember inside -->
+  <path d="M104 198 V160 A24 24 0 0 1 152 160 V198 Z" fill="url(#glow)" stroke="#5a3e14" stroke-width="5"/>
+  <path d="M128 146 C140 162 146 172 142 184 C139 193 117 193 114 184 C110 172 118 164 128 146 Z" fill="url(#flame)"/>
+  <!-- side niches -->
+  <rect x="74" y="148" width="16" height="36" rx="8" fill="#5a3e14" opacity="0.75"/>
+  <rect x="166" y="148" width="16" height="36" rx="8" fill="#5a3e14" opacity="0.75"/>
+</svg>

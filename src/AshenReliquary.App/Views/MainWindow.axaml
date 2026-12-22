@@ -4,6 +4,7 @@
         xmlns:v="using:AshenReliquary.App.Views"
         x:Class="AshenReliquary.App.Views.MainWindow"
         Title="Ashen Reliquary"
+        Icon="/Assets/AppIcon.ico"
         Width="1440" Height="900" MinWidth="1024" MinHeight="640"
         WindowStartupLocation="CenterScreen"
         Background="#08070A"

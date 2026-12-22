@@ -2561,3 +2561,18 @@ human play-through.
 - **Prices:** an item's value is a base (weapon 12, body armour 10 + 4 × AC, other armour 7, jewellery 20) × rarity (common 1, uncommon 2.5, rare 6) × (1 + 0.35 per item level above 1), plus 25 per potency rune, 40 per striking rune, 30 per resilient rune and 4 per affix. Traders sell at 2× value and buy at ¼. Charisma haggles 2% per point of its modifier either way (at most 10%), and a Street Urchin background takes another 5% off what you pay. A potion charge costs 10 + 5 × level.
 - **Stock:** 12 items, two thirds common and the rest uncommon, at the zone level or the hero's level, whichever is higher. It is rolled from the world seed, the trader and the level with its own dice, so a trader never changes the fight's rolls; reaching a new level brings new stock (standing in for "restock on returning to the hub"). The table is saved with the game.
 
+
+### The icon and the downloads
+
+- **The icon:** a gilded reliquary (a little chapel with a cross) with an ember burning in its arched window and ash
+  rising, on the dark rounded tile the AVA apps share. Drawn in `src/AshenReliquary.App/Assets/AppIcon.svg`, with
+  `AppIcon-small.svg` (fewer, heavier shapes) for 16 to 24 px; `Assets/make-icons.sh` renders `AppIcon.ico` (the
+  .exe's `ApplicationIcon` and the window's `Icon`), `AppIcon.png` (512 px, embedded for `install-desktop`) and
+  `AppIcon.icns` (macOS).
+- **The program's own commands:** `--version` (or `-v`) prints `AVAAshenReliquary <version>` and exits without a
+  window (on Windows it borrows the console it was started from); `install-desktop` and `uninstall-desktop`
+  (`Core/Desktop/DesktopEntry.cs`) add the game to a Linux app launcher with its icon, or take it out. The version
+  is the App project's `<Version>`.
+- **macOS:** the build puts the program in `AVAAshenReliquary.app` with the icon and `packaging/macos/Info.plist`, on
+  a `macos-15` runner, and seals the bundle with an ad hoc `codesign`; the arm64 one must start there. It isn't
+  notarized, so players click Open Anyway the first time (`packaging/release-install.md`).

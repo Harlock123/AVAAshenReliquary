@@ -21,6 +21,26 @@ combat. The full design is in [`docs/SPECIFICATION.md`](docs/SPECIFICATION.md) (
 
 ![Character creation, with ancestry feats and trained skills](Images/AVAAshenReliquary-creation-skills.jpg)
 
+## Downloading it
+
+The [releases](https://github.com/Harlock123/AVAAshenReliquary/releases) have one download per system, with
+everything inside (no .NET to install); `latest` is the newest build of `main`.
+
+- **Windows** (`win-x64`, `win-arm64`, `win-x86`): unzip and run `AVAAshenReliquary.exe`.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel): untar and open `AVAAshenReliquary.app`. It isn't
+  signed with an Apple developer ID, so the first time macOS won't open it: choose **Done**, then open
+  **System Settings › Privacy & Security**, scroll down to the note about AVAAshenReliquary and click
+  **Open Anyway**. If macOS says instead that the app "is damaged and can't be opened", clear the download mark once
+  in Terminal, in the folder the app is in, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine AVAAshenReliquary.app
+  ```
+- **Linux** (`linux-x64`, `linux-arm64`, `linux-arm`): untar and run `./AVAAshenReliquary`. To put it in the app
+  launcher with its icon, run `./AVAAshenReliquary install-desktop` once (`uninstall-desktop` takes it out; after
+  moving the game, install again).
+
+`AVAAshenReliquary --version` prints the version and exits.
+
 ## Running it
 
 ```bash
@@ -353,8 +373,10 @@ ASHEN_SHOTS=/tmp/shots dotnet test tests/AshenReliquary.App.Tests --filter ActFo
 
 GitHub Actions (`.github/workflows/build.yml`) builds and tests every push and pull request, then publishes
 the App as a self-contained single-file program for Windows, macOS and Linux on Intel/AMD and ARM (x86 too
-on Windows). The builds are attached to each workflow run; pushes to `main` also refresh the `latest`
-pre-release, and a `v*` tag (e.g. `v0.1.0`) makes a proper release.
+on Windows). The macOS builds are made on a Mac and go out as a signed (ad hoc) `AVAAshenReliquary.app` with the
+icon. The builds are attached to each workflow run; pushes to `main` also refresh the `latest` pre-release, and a
+`v*` tag (e.g. `v0.2.0`) makes a proper release. The version is `<Version>` in
+`src/AshenReliquary.App/AshenReliquary.App.csproj`.
 
 ## Licence
 
